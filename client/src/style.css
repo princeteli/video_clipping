@@ -1,0 +1,27 @@
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:16px;display:grid;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.yt-conn{display:flex;align-items:center;gap:10px}
+.yt-badge{padding:6px 10px;border-radius:4px;background:rgba(31,94,255,.15);font-weight:500}
+.yt-add{padding:6px 10px;border-radius:4px;background:#1f5eff;color:#fff;text-decoration:none;font-size:.9em}
+video{width:100%;max-height:360px;background:#000}
+input,textarea,select,button{font:inherit;padding:8px}
+textarea{width:100%;box-sizing:border-box}
+button{cursor:pointer;background:#1f5eff;color:#fff;border:0;border-radius:4px}
+button:disabled{opacity:.5}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+article{display:grid;gap:8px;align-content:start}
+.bulk-box{display:grid;gap:8px;padding:12px;border:1px solid rgba(128,128,128,.3);border-radius:6px}
+.progress-wrap{display:grid;gap:4px;font-size:.9em}
+progress{width:100%;height:14px}
+.bulk-sched{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bulk-sched input[type="number"]{width:70px}
+.sched-row{display:flex;gap:6px;align-items:center}
+.sched-row input{flex:1;min-width:0}
+.sched-btn{background:#0f766e}
+.cancel-btn{background:#b91c1c}
+.yt-done{padding:12px;border-radius:6px;background:rgba(16,185,129,.15);text-align:center}
+.bulk-actions{display:flex;flex-wrap:wrap;gap:8px}
+.bulk-actions button{flex:1}
+.clip-select{display:flex;align-items:center;gap:6px;font-size:.9em;cursor:pointer}
+article.selected{outline:2px solid #ef4444;border-radius:6px;padding:6px}
