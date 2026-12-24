@@ -29,11 +29,13 @@ const Clip = mongoose.model('Clip', {
 });
 const Token = mongoose.model('Token', { channelId: String, title: String, data: Object });
 
+const FRONTEND_URL = (process.env.FRONTEND_URL || '').replace(/\/+$/, '');
+
 const createOAuth = (tokens) => {
   const client = new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,
-    process.env.GOOGLE_REDIRECT_URI || 'http://localhost:5000/auth/callback'
+    process.env.GOOGLE_REDIRECT_URI || (FRONTEND_URL ? `${FRONTEND_URL}/auth/callback` : 'http://localhost:5000/auth/callback')
   );
   if (tokens) client.setCredentials(tokens);
   return client;
@@ -174,7 +176,7 @@ app.get('/auth/callback', async (req, res) => {
   } else {
     await Token.create({ title: 'YouTube Connected', data: tokens });
   }
-  res.redirect(process.env.CLIENT_URL || (publicDir ? '/' : 'http://localhost:5173'));
+  res.redirect(FRONTEND_URL || process.env.CLIENT_URL || (publicDir ? '/' : 'http://localhost:5173'));
 });
 
 app.get('/api/youtube/accounts', async (req, res) => {
@@ -344,9 +346,19 @@ setInterval(async () => {
   }
 }, 30000);
 
+app.get('/api/health', (req, res) => res.json({ ok: true, time: new Date().toISOString() }));
+
 const PORT = process.env.PORT || 5000;
 if (publicDir) {
   app.get('/{*splat}', (req, res) => res.sendFile(path.join(publicDir, 'index.html')));
 }
 app.use((err, req, res, next) => res.status(500).json({ error: err.message }));
 app.listen(PORT, () => console.log(`Server: http://localhost:${PORT}`));
+
+if (FRONTEND_URL && /^https?:\/\//i.test(FRONTEND_URL)) {
+  setInterval(() => {
+    fetch(`${FRONTEND_URL}/api/health`)
+      .then(r => console.log(`Keep-alive ping: ${r.status}`))
+      .catch(e => console.error('Keep-alive ping failed:', e.message));
+  }, 10 * 60 * 1000);
+}
