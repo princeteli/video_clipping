@@ -110,9 +110,9 @@ app.post('/api/clip', async (req, res) => {
   for (const [i, { start, end }] of ranges.entries()) {
     if (!(start >= 0 && end > start)) return res.status(400).json({ error: 'Start/end time galat hai' });
     const file = `${Date.now()}-${i}.mp4`;
-    const vf = vertical ? ['-vf', "crop='min(iw,ih*9/16)':ih,scale=1080:1920,setsar=1"] : [];
-    await run(ffmpeg, ['-ss', String(start), '-i', input, '-t', String(end - start), ...vf,
-      '-c:v', 'libx264', '-preset', 'veryfast', '-c:a', 'aac', `clips/${file}`], { maxBuffer: 1e8 });
+    const vf = vertical ? ['-vf', "crop='min(iw,ih*9/16)':ih,scale=720:1280,setsar=1"] : [];
+    await run(ffmpeg, ['-loglevel', 'error', '-ss', String(start), '-i', input, '-t', String(end - start), ...vf,
+      '-threads', '1', '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', `clips/${file}`], { maxBuffer: 10 * 1024 * 1024 });
     let meta = {};
     if (process.env.GEMINI_API_KEY) {
       try { meta = await generateMetadata(file); } catch {}
